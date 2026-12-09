@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hazret Saçan · Full-Stack Software Engineer</title>
+  <meta name="description" content="Hazret Saçan: veri modelinden arayüze, testten yayına kadar ürünü uçtan uca geliştiren full-stack yazılım mühendisi. Hyperfocus Pusula ve LabelGun.">
+  <script>
+    // Seçilmiş tema yoksa sistemin tercihi; ilk boyamadan önce uygulanır.
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem('tema'); } catch (e) {}
+      var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <meta name="theme-color" content="#040a17">
+  <link rel="canonical" href="https://hzsacan.github.io/">
+  <link rel="alternate" hreflang="tr" href="https://hzsacan.github.io/">
+  <link rel="alternate" hreflang="en" href="https://hzsacan.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://hzsacan.github.io/">
+  <meta property="og:title" content="Hazret Saçan · Full-Stack Software Engineer">
+  <meta property="og:description" content="Fikirden yayına, ürünün tamamı: web, mobil, masaüstü ve backend.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hzsacan.github.io/">
+  <meta property="og:locale" content="tr_TR">
+  <meta property="og:image" content="https://hzsacan.github.io/assets/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/jpeg" href="assets/avatar-512.jpg">
+  <link rel="apple-touch-icon" href="assets/avatar-512.jpg">
+  <link rel="preload" href="assets/fonts/Unbounded-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Hazret Saçan, sayfanın başı">
+        <img src="assets/avatar-512.jpg" width="512" height="512" alt="">
+        <span>Hazret Saçan</span>
+      </a>
+      <div class="header-tools">
+        <nav class="main-nav" id="ana-menu" aria-label="Sayfa bölümleri">
+          <a href="#projeler">Projeler</a>
+          <a href="#hikayem">Hikâyem</a>
+          <a href="#calisma">Çalışma şeklim</a>
+          <a href="#deneyim">Deneyim</a>
+          <a href="#ilgi">İlgi alanlarım</a>
+          <a href="#sertifikalar">Sertifikalar</a>
+        </nav>
+        <a class="icon-button lang" href="en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+        <button class="icon-button theme-toggle" type="button" aria-label="Açık temaya geç" data-label-light="Açık temaya geç" data-label-dark="Koyu temaya geç">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+        </button>
+        <a class="nav-cta" href="Hazret_Sacan_Full_Stack_Software_Engineer_CV.pdf" target="_blank" rel="noopener">CV ↗</a>
+        <button class="icon-button menu-toggle" type="button" aria-expanded="false" aria-controls="ana-menu" aria-label="Menüyü aç" data-label-open="Menüyü aç" data-label-close="Menüyü kapat">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path class="menu-line-top" d="M4 7h16"/><path class="menu-line-bottom" d="M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="icerik">
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Full-Stack Software Engineer · İstanbul</p>
+          <h1>Fikirden yayına, ürünün tamamı.</h1>
+          <p class="lead">
+            Ben Hazret. Veri modelinden API'ye, web ve mobil arayüzden masaüstü uygulamasına, testten dağıtıma kadar
+            bir ürünü uçtan uca kurup yayına alıyorum.
+          </p>
+          <ul class="layers" aria-label="Çalıştığım katmanlar">
+            <li>Backend</li><li>Web</li><li>Mobil</li><li>Masaüstü</li><li>Veritabanı</li><li>Altyapı</li>
+          </ul>
+          <div class="actions">
+            <a class="button button-primary" href="#projeler">Projelerime bak</a>
+            <a class="button" href="Hazret_Sacan_Full_Stack_Software_Engineer_CV.pdf" target="_blank" rel="noopener">CV'yi görüntüle</a>
+            <a class="button" href="Hazret_Sacan_Full_Stack_Software_Engineer_CV.pdf" download>CV'yi indir</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Profil özeti">
+          <div class="phone">
+            <p class="sample-tag">Şu an</p>
+            <div class="sample-card">
+              <p class="sample-title">Yayındaki ürünler</p>
+              <p class="sample-sub">Web · Mobil · Masaüstü</p>
+              <p class="sample-value">2</p>
+              <div class="sample-bars" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+            </div>
+            <p class="sample-note">Pusula ve LabelGun</p>
+          </div>
+          <div class="window">
+            <div class="window-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="profile-sky" aria-hidden="true"></div>
+            <div class="window-body">
+              <img class="profile-avatar" src="assets/avatar-512.jpg" width="512" height="512" alt="Hazret Saçan'ı temsil eden, yıldızlı gökyüzü önünde siluet çizimi">
+              <p class="profile-name">Hazret Saçan</p>
+              <p class="profile-role">Full-Stack Software Engineer</p>
+              <div class="sample-row"><span>Ana yığın</span><strong>Node.js · TypeScript</strong></div>
+              <div class="sample-row"><span>Kurucu ortak</span><strong>HyperfocusHQ</strong></div>
+              <div class="sample-row"><span>Destek</span><strong>TÜBİTAK 2209-A</strong></div>
+              <div class="sample-row"><span>Konum</span><strong>İstanbul</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="projeler">
+      <div class="container">
+        <div class="section-heading split">
+          <div>
+            <p class="eyebrow">Projeler</p>
+            <h2>Yayına aldığım ürünler</h2>
+          </div>
+          <p class="section-description">Her birini veri modelinden arayüze, testten dağıtıma kadar uçtan uca geliştirdim.</p>
+        </div>
+
+        <div class="projects">
+          <article class="project project-pusula">
+            <div class="project-top">
+              <span class="status">Yayında</span>
+              <span class="pill">Web · Mobil</span>
+            </div>
+            <div class="project-title">
+              <img class="project-logo" src="assets/pusula-logo.svg" width="48" height="48" alt="Hyperfocus Pusula logosu">
+              <div>
+                <h3>Hyperfocus Pusula</h3>
+                <p class="project-sub">YKS performans analizi platformu</p>
+              </div>
+            </div>
+            <p class="project-desc">
+              YKS öğrencilerinin TYT/AYT denemelerini ve konu testlerini kaydettiği, net gelişimini ve konu bazında
+              performansını izlediği web ve mobil uygulama. HyperfocusHQ'nun ilk ürünü.
+            </p>
+            <ul class="points">
+              <li>NestJS ile modüler REST API ve PostgreSQL veri modeli; hedef sınav yılına göre sürümlenen müfredat.</li>
+              <li>Google OAuth, HttpOnly çerez ve CSRF koruması, Redis tabanlı istek sınırlama, TOTP'li yönetim paneli.</li>
+              <li>SQLite tabanlı çevrimdışı kayıt kuyruğu; idempotent API ile mükerrer kaydı önleyen senkronizasyon.</li>
+              <li>Dört repo, sürümlenen TypeScript API sözleşmeleri, GitHub Actions; web Cloudflare Workers'ta, API Render'da.</li>
+            </ul>
+            <ul class="chips" aria-label="Teknolojiler">
+              <li>TypeScript</li><li>NestJS</li><li>PostgreSQL</li><li>Prisma</li><li>Redis</li><li>React</li><li>React Native</li><li>Expo</li><li>SQLite</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://pusula.hyperfocushq.net" target="_blank" rel="noopener">Canlı web <span aria-hidden="true">↗</span></a>
+              <a href="https://hyperfocushq.net" target="_blank" rel="noopener">HyperfocusHQ <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+
+          <article class="project project-labelgun">
+            <div class="project-top">
+              <span class="status">Canlı demo</span>
+              <span class="pill">TÜBİTAK 2209-A</span>
+            </div>
+            <div class="project-title">
+              <span class="project-logo project-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M9 15l2.5-3 2 2 1.5-2 2 3"/></svg>
+              </span>
+              <div>
+                <h3>LabelGun</h3>
+                <p class="project-sub">Yapay zekâ destekli veri etiketleme platformu</p>
+              </div>
+            </div>
+            <p class="project-desc">
+              Müşterilerin dataset yükleyip etiketleme ilanı açtığı, etiketleyicilerin işleri alıp teslim ettiği
+              bir pazaryeri ve ona bağlı, çevrimdışı çalışan masaüstü anotasyon uygulaması.
+            </p>
+            <ul class="points">
+              <li>Ödemeye bağlı sözleşme, görev kiralama (lease), teslim ve kalite kontrol; 17 tabloluk PostgreSQL modeli ve emanet muhasebesi.</li>
+              <li>Redis/BullMQ ile arka plan işleri, Cloudflare R2'de görsel depolama; web için httpOnly çerez + CSRF, masaüstü için bearer token.</li>
+              <li>Electron, SQLite ve Konva.js ile çevrimdışı anotasyon: bounding box, polygon, polyline, circle, keypoint.</li>
+              <li>ONNX Runtime ve SAM ViT-B ile tek tıkla segmentasyon; COCO ve YOLO formatlarında dışa aktarma.</li>
+            </ul>
+            <ul class="chips" aria-label="Teknolojiler">
+              <li>Node.js</li><li>TypeScript</li><li>Express</li><li>Prisma</li><li>Vue 3</li><li>PostgreSQL</li><li>BullMQ</li><li>Cloudflare R2</li><li>Electron</li>
+            </ul>
+            <div class="project-links">
+              <a href="https://app.labelgun.dev/" target="_blank" rel="noopener">Canlı demo <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/BoundlessJuniors/data-labeling-platform-web" target="_blank" rel="noopener">Web repo <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/BoundlessJuniors/data-labeling-platform-desktop" target="_blank" rel="noopener">Masaüstü repo <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="hikayem">
+      <div class="container story">
+        <figure class="story-portrait">
+          <img src="assets/portre.jpg" width="600" height="1068" loading="lazy" alt="Ay ışığında, yıldızlı gökyüzü önünde rüzgârda saçlarıyla bir siluet; Hazret'i temsil eden çizim">
+        </figure>
+        <div class="story-copy">
+          <p class="eyebrow">Hikâyem</p>
+          <h2>Öğrendiğimi ürüne dönüştürmeyi seviyorum.</h2>
+          <p>
+            Bilgisayar mühendisliğine 2021'de İstanbul Medeniyet Üniversitesi'nde başladım. Okulun yanında backend'i
+            SoftITO'da C# ve .NET ile, altyapıyı FLO Teknoloji'deki stajımda Linux ve Docker üzerinde çalışarak öğrendim.
+          </p>
+          <p>
+            Okulda öğrendiklerimi gerçek insanların kullanacağı ürünlere çevirmek istedim. İlk büyük adımım
+            <strong><a href="https://app.labelgun.dev/" target="_blank" rel="noopener">LabelGun</a></strong> oldu: TÜBİTAK 2209-A desteğiyle geliştirdiğim bir etiketleme pazaryeri ve
+            yapay zekâyla tek tıkla segmentasyon yapan, çevrimdışı çalışan bir masaüstü uygulaması.
+          </p>
+          <p>
+            LabelGun'dan birkaç ay sonra, yakın zamanda <strong><a href="https://hyperfocushq.net" target="_blank" rel="noopener">HyperfocusHQ</a></strong>'yu kurucu ortaklardan biri olarak
+            kurdum: merak ettiğimiz teknolojileri küçük prototiplerle deneyip gerçek ihtiyaçlara cevap veren ürünlere dönüştüren
+            bir mühendislik laboratuvarı. İlk ürünümüz <strong><a href="https://pusula.hyperfocushq.net" target="_blank" rel="noopener">Hyperfocus Pusula</a></strong> yayında; Android sürümü kapalı
+            bir pilot grubunda kullanılıyor.
+          </p>
+          <p>
+            Tek bir katmanda durmuyorum. Veri modelini tasarlayan, API'yi yazan, arayüzü kuran, testleri ve dağıtımı
+            ayarlayan aynı kişi olmak, ürünü baştan sona düşünmemi sağlıyor.
+          </p>
+          <dl class="story-facts">
+            <div><dt>Kurucu ortak</dt><dd><a href="https://hyperfocushq.net" target="_blank" rel="noopener">HyperfocusHQ ↗</a></dd></div>
+            <div><dt>Mezuniyet</dt><dd>Bilgisayar Mühendisliği, 2026</dd></div>
+            <div><dt>Yaşadığım yer</dt><dd>Ataşehir, İstanbul</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="calisma">
+      <div class="container">
+        <div class="section-heading split">
+          <div>
+            <p class="eyebrow">Çalışma şeklim</p>
+            <h2>Ajanlarla üretirim, kaliteyi süreç korur.</h2>
+          </div>
+          <p class="section-description">
+            Codex ve Claude Code ile ajan tabanlı ve mümkün olduğunca otomasyonla ilerliyorum. Yazılan her satırı tek tek okumak yerine kaliteyi planlama, alt ajanlarla kod incelemesi ve otomatik testlerle güvenceye alıyorum.
+          </p>
+        </div>
+        <ol class="steps">
+          <li class="card step">
+            <span class="step-number">1</span>
+            <h3>Planla</h3>
+            <p>İşi ajana vermeden önce kapsamını ve kabul ölçütlerini yazılı bir plana dökerim. Mimariyi, yönü ve kararları ben belirlerim; ajan neyi neden yapacağını bilir.</p>
+          </li>
+          <li class="card step">
+            <span class="step-number">2</span>
+            <h3>Ajanlarla üret</h3>
+            <p>Kodu kodlama ajanları yazar; testleri de aynı işin parçası olarak yazdırırım. Böylece her yeni özellik, kendini doğrulayan testlerle birlikte gelir.</p>
+          </li>
+          <li class="card step">
+            <span class="step-number">3</span>
+            <h3>İncele ve uçtan uca doğrula</h3>
+            <p>Değişiklikleri ayrı alt ajanlara inceletirim; bulunan sorunlar düzeltilip yeniden incelenir. Otomatik testler, tip denetimi ve CI çalışır; uçtan uca manuel testleri ise ben yapar, özelliğin gerçekten çalıştığını kendim doğrularım.</p>
+          </li>
+          <li class="card step">
+            <span class="step-number">4</span>
+            <h3>Yayınla ve sürdür</h3>
+            <p>Sürümlenen API sözleşmeleri ve ortak paketlerle web, mobil ve API'yi uyumlu tutarım; yayını ve bakım işlerini mümkün olduğunca otomatikleştiririm.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="deneyim">
+      <div class="container two-col">
+        <div>
+          <p class="eyebrow">Deneyim</p>
+          <h2>Nerede çalıştım</h2>
+          <ol class="timeline">
+            <li class="card">
+              <p class="when">Ağustos 2024 – Eylül 2024</p>
+              <h3>Sistem ve Ağ Altyapısı Stajyeri</h3>
+              <p class="where">FLO Teknoloji A.Ş. · İstanbul</p>
+              <p>Linux komut satırı, dosya sistemi ve kullanıcı izinleri; Docker imaj ve konteyner yönetimi, port yönlendirme ve log incelemesi.</p>
+            </li>
+            <li class="card">
+              <p class="when">Nisan 2026 – Mayıs 2026</p>
+              <h3>Bilgi İşlem Stajyeri</h3>
+              <p class="where">Ataşehir Belediyesi · Ataşehir, İstanbul</p>
+              <p>Kurumsal cihazların Windows kurulumu ve ağ erişimine hazırlanması; yazıcı ve istemcilerde TCP/IP yapılandırması ve ilk seviye teknik destek.</p>
+            </li>
+
+          </ol>
+        </div>
+        <div>
+          <p class="eyebrow">Eğitim</p>
+          <h2>Nerede öğrendim</h2>
+          <ol class="timeline">
+            <li class="card">
+              <p class="when">2021 – 2026</p>
+              <h3>İstanbul Medeniyet Üniversitesi</h3>
+              <p class="where">Bilgisayar Mühendisliği, Lisans</p>
+            </li>
+            <li class="card">
+              <p class="when">Ağustos 2024</p>
+              <h3>SoftITO Yazılım-Bilişim Akademisi</h3>
+              <p class="where">Backend Bootcamp: C#, .NET, ASP.NET Web API</p>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="beceriler">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Beceriler</p>
+          <h2>Kullandığım araçlar</h2>
+        </div>
+        <div class="skills">
+          <div class="card">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="6" rx="2"/><rect x="3" y="14" width="18" height="6" rx="2"/><path d="M7 7h.01M7 17h.01"/></svg></span>
+            <h3>Backend</h3>
+            <ul class="chips"><li>Node.js</li><li>TypeScript</li><li>NestJS</li><li>Express.js</li><li>REST API</li><li>JWT</li><li>OAuth 2.0</li><li>C#</li><li>.NET</li><li>ASP.NET Web API</li></ul>
+          </div>
+          <div class="card">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="13" height="10" rx="1.5"/><rect x="16" y="8" width="5.5" height="12" rx="1.5"/><path d="M6 18h6"/></svg></span>
+            <h3>Web, mobil ve masaüstü</h3>
+            <ul class="chips"><li>React</li><li>Vue 3</li><li>Vite</li><li>React Native</li><li>Expo</li><li>Electron</li></ul>
+          </div>
+          <div class="card">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.5"/><path d="M4.5 5.5v13c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5v-13M4.5 12c0 1.4 3.4 2.5 7.5 2.5s7.5-1.1 7.5-2.5"/></svg></span>
+            <h3>Veritabanı ve kuyruklar</h3>
+            <ul class="chips"><li>PostgreSQL</li><li>Prisma ORM</li><li>SQLite</li><li>Redis</li><li>BullMQ</li></ul>
+          </div>
+          <div class="card">
+            <span class="card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg></span>
+            <h3>Altyapı ve CI/CD</h3>
+            <ul class="chips"><li>Docker</li><li>Git</li><li>GitHub Actions</li><li>Cloudflare Workers</li><li>Cloudflare R2</li><li>Render</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="ilgi">
+      <div class="container">
+        <div class="section-heading split">
+          <div>
+            <p class="eyebrow">İlgi alanlarım</p>
+            <h2>Şu an merak ettiklerim</h2>
+          </div>
+          <p class="section-description">Bunlar üretimdeki işlerim değil; boş zamanımda küçük denemelerle öğrendiğim alanlar.</p>
+        </div>
+        <ul class="interests">
+          <li class="card interest">
+            <h3>Rust ve sistem programlama</h3>
+            <p>Dilin temellerinden bellek modeline, eşzamanlılıktan düşük seviyeli araçlara kadar uygulamalı alıştırmalar.</p>
+            <a href="https://github.com/HzSACAN/rust-systems-lab" target="_blank" rel="noopener">rust-systems-lab ↗</a>
+          </li>
+          <li class="card interest">
+            <h3>WebAssembly</h3>
+            <p>Rust ile yazılan kodu tarayıcıda yerel hıza yakın çalıştırmak.</p>
+          </li>
+          <li class="card interest">
+            <h3>Sıfır bilgi ispatları ve blokzincir</h3>
+            <p>Bir şeyi açıklamadan doğruluğunu kanıtlamak; HyperfocusHQ'nun uzun vadeli araştırma alanlarından biri.</p>
+          </li>
+          <li class="card interest">
+            <h3>Dağıtık sistemler</h3>
+            <p>Çevrimdışı senkronizasyon ve idempotent API'lerle başlayan merakın daha büyük ölçekteki hâli.</p>
+          </li>
+          <li class="card interest">
+            <h3>Yapay zekâ ve ajan sistemleri</h3>
+            <p>Kodlama ajanlarıyla günlük çalışmaktan, ajanların güvenle iş yaptığı sistemler tasarlamaya.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="sertifikalar">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Sertifikalar</p>
+          <h2>Belgelerim</h2>
+        </div>
+        <ul class="certs">
+          <li><a href="sertifikalar/SoftITO%20sertifika.pdf" target="_blank" rel="noopener"><span>SoftITO Backend Bootcamp</span><em>PDF ↗</em></a></li>
+          <li><a href="sertifikalar/Versiyon_Kontrolleri__Git_ve_GitHub_Sertifika.pdf" target="_blank" rel="noopener"><span>Versiyon Kontrolleri: Git ve GitHub</span><em>PDF ↗</em></a></li>
+          <li><a href="sertifikalar/S%C4%B1f%C4%B1rdan%20%C4%B0leri%20Seviye%20Modern%20Javascript%20Dersleri%20ES7%2B.pdf" target="_blank" rel="noopener"><span>Sıfırdan İleri Seviye Modern JavaScript (ES7+)</span><em>PDF ↗</em></a></li>
+          <li><a href="sertifikalar/Prompt%20M%C3%BChendisli%C4%9Fi%20Sertifikas%C4%B1.pdf" target="_blank" rel="noopener"><span>Prompt Mühendisliği</span><em>PDF ↗</em></a></li>
+          <li><a href="sertifikalar/neo-skola-blockchain-ve-kripto-paranin-temelleri.pdf" target="_blank" rel="noopener"><span>Neo Skola: Blockchain ve Kripto Paranın Temelleri</span><em>PDF ↗</em></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band band-alt" id="iletisim">
+      <div class="container">
+        <div class="download">
+          <div>
+            <p class="eyebrow">İletişim</p>
+            <h2>Birlikte bir şey inşa edelim.</h2>
+            <p class="section-description">Yeni projeler ve iş fırsatları için yazabilirsiniz.</p>
+          </div>
+          <div class="actions">
+            <span class="mail-group">
+              <a class="button button-primary" href="mailto:sacanhazret@gmail.com">sacanhazret@gmail.com</a>
+              <button class="button copy-mail" type="button" data-copy="sacanhazret@gmail.com" data-done="Kopyalandı" aria-label="E-posta adresini kopyala">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                <span class="copy-label">Kopyala</span>
+              </button>
+            </span>
+            <a class="button" href="https://www.linkedin.com/in/hazret-sacan" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="button" href="https://github.com/HzSACAN" target="_blank" rel="noopener">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Hazret Saçan</p>
+      <nav aria-label="Alt bağlantılar">
+        <a href="#top">Başa dön ↑</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="js/site.js" defer></script>
+</body>
+</html>
