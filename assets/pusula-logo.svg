@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024"
+     viewBox="0 0 1024 1024" role="img" aria-labelledby="title">
+  <title id="title">Hyperfocus Pusula</title>
+  <rect width="1024" height="1024" fill="#110E1B"/>
+
+  <!-- Kuzey ucu -->
+  <path fill="#F3EDFC" d="
+    M 767 227 Q 788 214 778 238
+    L 715.9 381.5 A 17 17 0 0 1 709.9 388.8 L 448 568 Q 443 572 438 567
+    L 381.3 506.8 A 16 16 0 0 1 378.4 489.3 L 396 450 Q 400 440 412 433 Z"/>
+
+  <!-- Güney ucu -->
+  <path fill="#B8A8FF" d="
+    M 346.3 561.6 A 15 15 0 0 1 370.4 557.0 L 426 611 Q 438 623 452 613
+    L 647.5 472.5 A 15 15 0 0 1 670.2 490.4 L 633 581 Q 629 591 617 598
+    L 257 797 Q 236 810 246 787 Z"/>
+</svg>
