@@ -241,7 +241,7 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
 .button-ghost { background: transparent; }
 
 /* ---------- 1 · Açılış ---------- */
-.hero { position: relative; isolation: isolate; overflow: hidden; padding-block: 56px 72px; }
+.hero { position: relative; isolation: isolate; overflow: clip; padding-block: 56px 72px; }
 
 /* Açılışın gökyüzü: avatarın gecesiyle aynı tonlarda bulutlar ve iki katman yıldız */
 .hero-sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
@@ -280,7 +280,7 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
 .hero-copy { display: grid; gap: 24px; justify-items: start; }
 
 .id-card {
-  position: relative; overflow: hidden;
+  position: relative; overflow: clip;
   border: 1px solid var(--color-rim); border-radius: var(--radius-1);
   background: var(--color-surface); background-image: var(--lift);
   box-shadow: 0 30px 80px #0000004d, var(--rim-inset);
@@ -299,7 +299,7 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
 }
 .id-name { font: 700 1.25rem/1.25 var(--font-display); letter-spacing: -.02em; }
 .id-role { color: var(--color-muted); font-size: .875rem; }
-.id-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 20px 24px 0; overflow: hidden; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-border); }
+.id-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin: 20px 24px 0; overflow: clip; border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-border); }
 .id-facts div { padding: 12px 14px; background: var(--color-surface); }
 .id-facts dt { color: var(--color-muted); font-size: .75rem; }
 .id-facts dd { margin: 2px 0 0; font-size: .875rem; font-weight: 600; }
@@ -315,7 +315,7 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
 /* ---------- 2 · Proje vitrinleri (1. ağırlık) ---------- */
 .showcases { display: grid; gap: 28px; }
 .showcase {
-  position: relative; display: grid; overflow: hidden;
+  position: relative; display: grid; overflow: clip;
   border: 1px solid color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
   border-radius: var(--radius-1);
   background: var(--color-surface); background-image: var(--lift);
@@ -371,7 +371,7 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
 .project-links a:hover { color: var(--color-button-hover); text-decoration: underline; text-underline-offset: .25em; }
 
 /* Görsel sahneler */
-.stage { position: relative; display: grid; place-items: center; min-height: 340px; margin: 0; overflow: hidden; }
+.stage { position: relative; display: grid; place-items: center; min-height: 340px; margin: 0; overflow: clip; }
 .stage-pusula {
   background:
     radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--pusula) 22%, transparent), transparent 55%),
@@ -414,7 +414,7 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
     linear-gradient(160deg, var(--color-navy), #040a17);
 }
 :root[data-theme="light"] .stage-labelgun { background: radial-gradient(circle at 80% 10%, #2bd6e733, transparent 50%), linear-gradient(160deg, #0c308f, #07163a); }
-.annot-window { width: min(100%, 520px); overflow: hidden; border: 1px solid #b4d7ff33; border-radius: 18px; background: #0b1631; box-shadow: 0 24px 60px #00000066; color: #a4b7da; }
+.annot-window { width: min(100%, 520px); overflow: clip; border: 1px solid #b4d7ff33; border-radius: 18px; background: #0b1631; box-shadow: 0 24px 60px #00000066; color: #a4b7da; }
 .annot-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #2a4683; font-size: .75rem; }
 .annot-bar span { width: 8px; height: 8px; border-radius: 50%; background: #2a4683; }
 .annot-bar em { margin-left: 8px; font-style: normal; }
@@ -423,7 +423,7 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
 .annot-tools li { display: grid; place-items: center; height: 32px; border-radius: 8px; }
 .annot-tools li.is-active { background: #2bd6e726; color: #2bd6e7; }
 .annot-tools svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
-.annot-canvas { position: relative; overflow: hidden; aspect-ratio: 16 / 10; }
+.annot-canvas { position: relative; overflow: clip; aspect-ratio: 16 / 10; }
 .annot-scene { display: block; width: 100%; height: 100%; }
 .bbox rect, .bbox path { fill: #2bd6e714; stroke: #2bd6e7; stroke-width: 1.2; }
 .bbox-person rect { fill: #5ee6a814; stroke: #5ee6a8; }
@@ -447,7 +447,7 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
 /* ---------- 3 · Hikâyem ---------- */
 .story { display: grid; gap: 40px; align-items: center; }
 .story-portrait {
-  position: relative; overflow: hidden; margin: 0; max-width: 480px;
+  position: relative; overflow: clip; margin: 0; max-width: 480px;
   border: 1px solid var(--color-rim); border-radius: var(--radius-1);
   box-shadow: 0 30px 80px #00000055, var(--rim-inset);
 }
@@ -543,6 +543,37 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
 .skill-filter button:hover { color: var(--color-text); }
 .skill-filter button[aria-pressed="true"] { background: var(--color-primary); color: var(--color-on-primary); }
 .skill-filter button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 2px; }
+
+/* Dar ekranda süzgeç tek satırlık, yana kayan çip şeridi olur; kesilen kenar yalnız devamı varsa solar */
+@property --fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@media (max-width: 639px) {
+  .section-heading.split > .skill-filter, .skill-filter {
+    display: flex; flex-wrap: nowrap; gap: 8px; width: 100%; padding: 2px 0;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scroll-padding-inline: 2rem;
+    border: 0; border-radius: 0; background: none;
+  }
+  .skill-filter button {
+    flex: none; scroll-snap-align: start; border: 1px solid var(--color-border); border-radius: 999px;
+    background: var(--color-surface);
+  }
+  .skill-filter button[aria-pressed="true"] { border-color: var(--color-primary); }
+  .skill-filter button:focus-visible { outline-offset: -2px; }
+  @supports (animation-timeline: scroll()) {
+    .skill-filter {
+      --fade-size: 2rem;
+      mask:
+        linear-gradient(black, black) no-clip subtract,
+        linear-gradient(to right, black, transparent) 0 0 / var(--fade-start) 100% no-repeat no-clip,
+        linear-gradient(to right, transparent, black) 100% 0 / var(--fade-end) 100% no-repeat no-clip;
+      animation: reveal-fade-start linear both, hide-fade-end linear both;
+      animation-timeline: scroll(self inline);
+      animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+    }
+  }
+}
+@keyframes reveal-fade-start { to { --fade-start: var(--fade-size); } }
+@keyframes hide-fade-end { from { --fade-end: var(--fade-size); } }
 .skill-cloud { display: flex; flex-wrap: wrap; gap: 10px; }
 .skill-cloud li {
   padding: 8px 16px; border: 1px solid var(--color-border); border-radius: var(--radius-3);
@@ -588,7 +619,7 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
 /* ---------- Kapanış sahnesi ---------- */
 .finale { padding-block: 24px 72px; background: color-mix(in srgb, var(--color-inset) 18%, var(--color-workbench)); }
 .finale-scene {
-  position: relative; overflow: hidden; display: grid; min-height: 460px; align-items: end;
+  position: relative; overflow: clip; display: grid; min-height: 460px; align-items: end;
   border: 1px solid var(--color-rim); border-radius: var(--radius-1);
   /* Gece -> ufuk: keskin geçiş yok; ışık sahnenin altından, yumuşak bir yay olarak yükselir */
   background: linear-gradient(180deg, #030817 0%, #050f3d 38%, #08217a 72%, #0b3592 100%);
@@ -599,7 +630,7 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
   position: absolute; inset: 0; content: ""; pointer-events: none;
   background: radial-gradient(120% 80% at 50% 112%, #2bd6e7 0%, #1aa6d8d9 16%, #0e6fc499 32%, #0e50ac4d 48%, transparent 66%);
 }
-.finale-sky { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.finale-sky { position: absolute; inset: 0; pointer-events: none; overflow: clip; }
 .finale-sky::before { /* yıldızlar: yalnız üst gecede */
   position: absolute; inset: 0 0 45% 0; content: ""; opacity: .8;
   background-image:

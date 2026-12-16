@@ -823,7 +823,7 @@
       animation-range: entry 30% entry 90%;
     }
 
-    /* Pusula: net gelişimi çizgisi çizilir */
+    /* Pusula: net gelişimi çizgisi çizilir (zaman çizelgesi grafiğin kendisine bağlı) */
     .mini-line {
       stroke-dasharray: 1;
       stroke-dashoffset: 1;
@@ -841,22 +841,22 @@
         opacity: 1;
       }
     }
-    .stage-pusula {
+    .mini-chart {
       view-timeline: --pusula block;
     }
     .mini-line {
       animation: draw linear both;
       animation-timeline: --pusula;
-      animation-range: entry 60% cover 50%;
+      animation-range: entry 40% contain 20%;
     }
     .mini-area {
       animation: fade-in linear both;
       animation-timeline: --pusula;
-      animation-range: cover 35% cover 55%;
+      animation-range: entry 80% contain 30%;
     }
 
-    /* LabelGun: tarama geçer, kutular sırayla çizilir, etiketler belirir */
-    .stage-labelgun {
+    /* LabelGun: tarama geçer, kutular sırayla çizilir, etiketler belirir (zaman çizelgesi pencereye bağlı) */
+    .annot-window {
       view-timeline: --annot block;
     }
     .bbox rect,
@@ -898,40 +898,40 @@
     .annot-scan {
       animation: scan linear both;
       animation-timeline: --annot;
-      animation-range: entry 50% cover 45%;
+      animation-range: entry 30% contain 10%;
     }
     .bbox-car rect {
       animation: draw-box linear both;
       animation-timeline: --annot;
-      animation-range: cover 25% cover 38%;
+      animation-range: entry 70% contain 12%;
     }
     .bbox-person rect {
       animation: draw-box linear both;
       animation-timeline: --annot;
-      animation-range: cover 32% cover 44%;
+      animation-range: entry 85% contain 20%;
     }
     .bbox-tree path {
       animation: draw-box linear both;
       animation-timeline: --annot;
-      animation-range: cover 38% cover 50%;
+      animation-range: entry 100% contain 28%;
     }
     .bbox text {
       animation: fade-in linear both;
       animation-timeline: --annot;
     }
     .bbox-car text {
-      animation-range: cover 36% cover 40%;
+      animation-range: contain 8% contain 16%;
     }
     .bbox-person text {
-      animation-range: cover 42% cover 46%;
+      animation-range: contain 16% contain 24%;
     }
     .bbox-tree text {
-      animation-range: cover 48% cover 52%;
+      animation-range: contain 24% contain 32%;
     }
     .annot-foot span:first-child {
       animation: fade-in linear both;
       animation-timeline: --annot;
-      animation-range: cover 48% cover 54%;
+      animation-range: contain 24% contain 34%;
     }
 
     /* Kapanış: ufuk ışığı yükselir, gökyüzü şafağa döner */
