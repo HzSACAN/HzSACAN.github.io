@@ -1,10 +1,34 @@
-// Tema geçişi, mobil menü, e-posta kopyalama ve fareyi izleyen kayan yıldız izi.
+// Tema geçişi, hareket denetimi, mobil menü, e-posta kopyalama, kart ışığı ve fareyi izleyen kayan yıldız izi.
 // Hepsi zenginleştirme: JavaScript çalışmasa da içerik eksiksiz okunur.
 (function () {
   'use strict';
 
   var root = document.documentElement;
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  // Hareket "açık" mı: sistem ayarı ve kullanıcının durdur düğmesi birlikte karar verir.
+  function motionOn() { return !reduceMotion.matches && root.dataset.motion !== 'paused'; }
+
+  /* ---------- Hareketi durdur / başlat ---------- */
+  var motionButton = document.querySelector('.motion-toggle');
+  try { if (localStorage.getItem('hareket') === 'paused') root.dataset.motion = 'paused'; } catch (e) {}
+  function syncMotionButton() {
+    if (!motionButton) return;
+    // Sistem zaten hareketi azaltıyorsa düğmeye gerek yok.
+    motionButton.hidden = reduceMotion.matches;
+    var paused = root.dataset.motion === 'paused';
+    motionButton.setAttribute('aria-label', paused ? motionButton.dataset.labelPlay : motionButton.dataset.labelPause);
+    motionButton.title = motionButton.getAttribute('aria-label');
+  }
+  if (motionButton) {
+    motionButton.addEventListener('click', function () {
+      if (root.dataset.motion === 'paused') delete root.dataset.motion; else root.dataset.motion = 'paused';
+      try { localStorage.setItem('hareket', root.dataset.motion || 'on'); } catch (e) {}
+      syncMotionButton();
+    });
+    reduceMotion.addEventListener('change', syncMotionButton);
+    syncMotionButton();
+  }
 
   /* ---------- Tema ---------- */
   var themeButton = document.querySelector('.theme-toggle');
@@ -16,10 +40,24 @@
     if (meta) meta.setAttribute('content', isLight ? '#edf3fa' : '#040a17');
   }
   if (themeButton) {
-    themeButton.addEventListener('click', function () {
+    var applyTheme = function () {
       root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
       try { localStorage.setItem('tema', root.dataset.theme); } catch (e) {}
       syncThemeButton();
+    };
+    themeButton.addEventListener('click', function () {
+      // Yeni tema, düğmeden dışarı doğru büyüyen bir daireyle yayılır (View Transitions).
+      if (!document.startViewTransition || !motionOn()) { applyTheme(); return; }
+      var r = themeButton.getBoundingClientRect();
+      var x = r.left + r.width / 2, y = r.top + r.height / 2;
+      var radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      var transition = document.startViewTransition(applyTheme);
+      transition.ready.then(function () {
+        document.documentElement.animate(
+          { clipPath: ['circle(0px at ' + x + 'px ' + y + 'px)', 'circle(' + radius + 'px at ' + x + 'px ' + y + 'px)'] },
+          { duration: 650, easing: 'cubic-bezier(.2, .7, .2, 1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      }).catch(function () { /* Geçiş yarıda kesildiyse (ör. pencere boyutu değişti) tema zaten uygulandı. */ });
     });
     syncThemeButton();
   }
@@ -72,6 +110,7 @@
     button.addEventListener('click', function () {
       var text = button.dataset.copy;
       var done = function () {
+        burst(button);
         button.classList.add('is-done');
         if (label) label.textContent = button.dataset.done;
         setTimeout(function () { button.classList.remove('is-done'); if (label) label.textContent = original; }, 1800);
@@ -84,8 +123,88 @@
     });
   });
 
+  /* Kopyalanınca düğmeden saçılan küçük yıldızlar */
+  function burst(el) {
+    if (!motionOn() || !el.animate) return;
+    var r = el.getBoundingClientRect();
+    for (var i = 0; i < 12; i++) {
+      var star = document.createElement('span');
+      star.className = 'burst-star';
+      star.setAttribute('aria-hidden', 'true');
+      star.style.left = (r.left + r.width / 2) + 'px';
+      star.style.top = (r.top + r.height / 2) + 'px';
+      document.body.appendChild(star);
+      var angle = (Math.PI * 2 * i) / 12 + Math.random() * 0.4;
+      var dist = 36 + Math.random() * 34;
+      star.animate(
+        [{ transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+         { transform: 'translate(calc(-50% + ' + Math.cos(angle) * dist + 'px), calc(-50% + ' + Math.sin(angle) * dist + 'px)) scale(.2)', opacity: 0 }],
+        { duration: 650 + Math.random() * 250, easing: 'cubic-bezier(.2, .7, .2, 1)' }
+      ).onfinish = (function (s) { return function () { s.remove(); }; })(star);
+    }
+  }
+
+  /* ---------- Menüde o an okunan bölüm ---------- */
+  var navLinks = document.querySelectorAll('.main-nav a[href^="#"]');
+  if (navLinks.length && 'IntersectionObserver' in window) {
+    var byId = {};
+    navLinks.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+    var sectionObserver = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(function (a) { a.removeAttribute('aria-current'); });
+        var link = byId[entry.target.id];
+        if (link) link.setAttribute('aria-current', 'location');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main section[id]').forEach(function (sec) { sectionObserver.observe(sec); });
+  }
+
+  /* ---------- Kart ışığı ve mıknatıslı düğmeler (yalnız fare) ---------- */
+  if (finePointer.matches) {
+    document.querySelectorAll('.showcase, .id-card, .tl-card, .interest, .certs a, .finale-dock').forEach(function (el) {
+      el.classList.add('has-glow');
+      el.addEventListener('pointermove', function (event) {
+        var r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', (event.clientX - r.left) + 'px');
+        el.style.setProperty('--my', (event.clientY - r.top) + 'px');
+      });
+    });
+    document.querySelectorAll('.button-primary').forEach(function (btn) {
+      btn.addEventListener('pointermove', function (event) {
+        if (!motionOn()) return;
+        var r = btn.getBoundingClientRect();
+        btn.style.setProperty('--tx', ((event.clientX - r.left) / r.width - 0.5) * 8 + 'px');
+        btn.style.setProperty('--ty', ((event.clientY - r.top) / r.height - 0.5) * 8 + 'px');
+      });
+      btn.addEventListener('pointerleave', function () {
+        btn.style.removeProperty('--tx'); btn.style.removeProperty('--ty');
+      });
+    });
+  }
+
+  /* ---------- Beceri süzgeci ---------- */
+  // JavaScript yoksa süzgeç gizli kalır ve bütün etiketler görünür.
+  var filter = document.querySelector('.skill-filter');
+  if (filter) {
+    var skills = document.querySelectorAll('.skill-cloud li');
+    // Etiketler kaydırınca küçük adımlarla, sırayla belirsin.
+    skills.forEach(function (li, i) { li.style.setProperty('--i', (i % 9) * 0.6); });
+    filter.hidden = false;
+    filter.addEventListener('click', function (event) {
+      var button = event.target.closest('button[data-filter]');
+      if (!button) return;
+      var cat = button.dataset.filter;
+      filter.querySelectorAll('button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b === button));
+      });
+      skills.forEach(function (li) {
+        li.classList.toggle('is-dim', cat !== 'all' && li.dataset.cat !== cat);
+      });
+    });
+  }
+
   /* ---------- Kayan yıldız izi ---------- */
-  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   if (!finePointer.matches) return;
 
   var canvas = document.createElement('canvas');
@@ -115,7 +234,7 @@
   }
 
   window.addEventListener('pointermove', function (event) {
-    if (reduceMotion.matches || event.pointerType !== 'mouse') return;
+    if (!motionOn() || event.pointerType !== 'mouse') return;
     var x = event.clientX, y = event.clientY;
     if (last) {
       var dx = x - last.x, dy = y - last.y;
@@ -146,7 +265,7 @@
     var c = colors();
     for (var i = particles.length - 1; i >= 0; i--) {
       var p = particles[i];
-      p.x += p.vx; p.y += p.vy; p.life -= p.spark ? 0.018 : 0.035;
+      p.x += p.vx; p.y += p.vy; p.life -= p.spark ? 0.03 : 0.055;
       if (p.life <= 0) { particles.splice(i, 1); continue; }
       ctx.beginPath();
       ctx.fillStyle = 'rgba(' + (p.spark ? '255,255,255' : c.core) + ',' + (p.life * 0.75).toFixed(3) + ')';

@@ -1,0 +1,987 @@
+/* ===== v1.2 · Hareket katmanı =====
+   İlkeler
+   - Bu dosya olmasa da site eksiksiz çalışır; her şeyin son hâli style.css'teki duruştur.
+   - Bütün hareket "prefers-reduced-motion: no-preference" içinde; hareketi azalt açıksa hiçbiri yok.
+   - Kaydırmaya bağlı efektler CSS'in kendi zaman çizelgeleriyle (scroll()/view()) çalışır, JavaScript dinleyicisi yok;
+     desteklemeyen tarayıcı içeriği doğrudan son hâliyle gösterir.
+   - Yalnız transform/opacity/filter canlandırılır.
+   - Sürekli dönen döngüler başlıktaki "Hareketi durdur" düğmesiyle durur (WCAG 2.2.2). */
+
+/* Okuma çubuğu: hareket yoksa görünmez */
+.read-progress {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 2px;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--color-royal), var(--color-primary));
+}
+.site-header {
+  position: sticky;
+}
+@media (min-width: 1100px) {
+  .read-progress {
+    left: 32px;
+    right: 32px;
+  }
+}
+
+/* Hareket düğmesi: ikon değişimi */
+.motion-toggle .icon-play,
+:root[data-motion="paused"] .motion-toggle .icon-pause {
+  display: none;
+}
+:root[data-motion="paused"] .motion-toggle .icon-play {
+  display: block;
+}
+/* Duraklatınca bütün döngüler yerinde durur (kaydırma efektleri sürer; onları kullanıcı kendi yönetir) */
+:root[data-motion="paused"]
+  :is(
+    .accent,
+    .dot,
+    .status,
+    .id-sky,
+    .orbit,
+    .stage-logo,
+    .float-tag,
+    .mini-chart,
+    .shoot
+  ),
+:root[data-motion="paused"] :is(.status, .showcase)::before,
+:root[data-motion="paused"] .nebula {
+  animation-play-state: paused;
+}
+/* Yıldızlarda yalnız göz kırpma durur; kaydırma derinliği kullanıcının kendi kaydırmasıdır */
+:root[data-motion="paused"] .stars {
+  animation-play-state: paused, running;
+}
+
+/* Menüde o an okunan bölüm */
+.main-nav a {
+  position: relative;
+  transition:
+    color 0.2s,
+    background-color 0.2s;
+}
+.main-nav a[aria-current="location"] {
+  color: var(--color-text);
+}
+.main-nav a[aria-current="location"]::after {
+  position: absolute;
+  right: 12px;
+  bottom: 6px;
+  left: 12px;
+  height: 2px;
+  border-radius: 2px;
+  content: "";
+  background: var(--color-primary);
+}
+
+/* Kart ışığı: imleci izleyen yumuşak parıltı (yalnız fare ile; JS --mx/--my verir) */
+.has-glow {
+  position: relative;
+  isolation: isolate;
+}
+.has-glow::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--color-primary) 14%, transparent),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.has-glow:hover::after {
+  opacity: 1;
+}
+.showcase.has-glow::after {
+  z-index: 0;
+}
+.showcase > * {
+  position: relative;
+  z-index: 1;
+}
+.showcase-pusula.has-glow::after {
+  background: radial-gradient(
+    520px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--pusula) 14%, transparent),
+    transparent 60%
+  );
+}
+
+/* Dönen ışıklı kenar (yalnız proje vitrinleri) */
+@property --edge-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+.showcase::before {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1px;
+  content: "";
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--edge-angle),
+    transparent 0 70%,
+    color-mix(in srgb, var(--color-primary) 85%, transparent) 82%,
+    transparent 94%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+}
+.showcase-pusula::before {
+  background: conic-gradient(
+    from var(--edge-angle),
+    transparent 0 70%,
+    color-mix(in srgb, var(--pusula) 90%, transparent) 82%,
+    transparent 94%
+  );
+}
+
+/* Kayan yıldızlar: hareket yoksa hiç görünmez */
+.shoot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120px;
+  height: 1.5px;
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, #ffffffcc);
+}
+
+/* LabelGun tarama çizgisi */
+.annot-scan {
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  width: 28%;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #2bd6e733 70%,
+    #2bd6e7aa 98%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------- Açılış: sayfa yüklenince sırayla ---------- */
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 18px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+  @keyframes word-in {
+    from {
+      opacity: 0;
+      translate: 0 0.45em;
+      filter: blur(8px);
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      filter: blur(0);
+    }
+  }
+  @keyframes card-in {
+    from {
+      opacity: 0;
+      translate: 0 36px;
+      scale: 0.96;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+      scale: 1;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 0% 50%;
+    }
+    to {
+      background-position: 200% 50%;
+    }
+  }
+  @keyframes pulse-ring {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-live) 55%, transparent);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 9px transparent;
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0.25;
+    }
+    50% {
+      opacity: 0.75;
+    }
+  }
+
+  .hero-copy > .eyebrow {
+    animation: rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero h1 .w {
+    display: inline-block;
+    animation: word-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(0.12s + var(--i) * 0.09s);
+  }
+  .hero .lead {
+    animation: rise 0.7s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero .layers li {
+    animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .hero .layers li:nth-child(1) {
+    animation-delay: 0.62s;
+  }
+  .hero .layers li:nth-child(2) {
+    animation-delay: 0.68s;
+  }
+  .hero .layers li:nth-child(3) {
+    animation-delay: 0.74s;
+  }
+  .hero .layers li:nth-child(4) {
+    animation-delay: 0.8s;
+  }
+  .hero .layers li:nth-child(5) {
+    animation-delay: 0.86s;
+  }
+  .hero .layers li:nth-child(6) {
+    animation-delay: 0.92s;
+  }
+  .hero .actions {
+    animation: rise 0.6s 1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .id-card {
+    animation: card-in 1s 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* Vurgulu kelimelerde gezinen ışık */
+  .accent {
+    background-size: 200% 100%;
+    animation: shimmer 7s linear infinite;
+  }
+  .hero h1 .accent {
+    display: inline-block;
+    animation:
+      word-in 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both,
+      shimmer 7s linear infinite;
+    animation-delay: calc(0.12s + var(--i) * 0.09s), 0s;
+  }
+  .hero .accent,
+  .finale-copy .accent {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-primary) 0%,
+      var(--color-button-hover) 25%,
+      var(--color-primary) 50%,
+      var(--color-button-hover) 75%,
+      var(--color-primary) 100%
+    );
+  }
+  .finale-copy .accent {
+    background-image: linear-gradient(
+      100deg,
+      #7fe8f2 0%,
+      #ffffff 25%,
+      #7fe8f2 50%,
+      #ffffff 75%,
+      #7fe8f2 100%
+    );
+  }
+
+  /* "Yayında" noktaları nabız gibi */
+  .dot,
+  .status::before {
+    animation: pulse-ring 2.4s ease-out infinite;
+  }
+
+  /* Açılışın gökyüzü: bulutlar yavaşça salınır, yıldızlar göz kırpar */
+  @keyframes drift-a {
+    to {
+      translate: 60px 40px;
+      scale: 1.08;
+    }
+  }
+  @keyframes drift-b {
+    to {
+      translate: -50px 30px;
+      scale: 1.1;
+    }
+  }
+  @keyframes drift-c {
+    to {
+      translate: 40px -36px;
+      scale: 1.06;
+    }
+  }
+  @keyframes star-glow {
+    0%,
+    100% {
+      opacity: 0.55;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+  @keyframes star-depth {
+    to {
+      translate: 0 var(--depth);
+    }
+  }
+  .nebula-a {
+    animation: drift-a 22s ease-in-out infinite alternate;
+  }
+  .nebula-b {
+    animation: drift-b 27s ease-in-out infinite alternate;
+  }
+  .nebula-c {
+    animation: drift-c 31s ease-in-out infinite alternate;
+  }
+  /* Göz kırpma zamanla, derinlik kaydırmayla: yakın katman daha hızlı kayar */
+  .stars {
+    animation:
+      star-glow 6s ease-in-out infinite,
+      star-depth linear both;
+  }
+  .stars-far {
+    --depth: 70px;
+  }
+  .stars-near {
+    --depth: 150px;
+    animation-duration: 8s, auto;
+    animation-delay: -3s, 0s;
+  }
+  @supports (animation-timeline: view()) {
+    .stars {
+      animation-timeline: auto, view();
+      animation-range:
+        normal,
+        exit 0% exit 100%;
+    }
+  }
+
+  /* Kart ışığı ve dönen kenar */
+  @keyframes edge-spin {
+    to {
+      --edge-angle: 360deg;
+    }
+  }
+  .showcase::before {
+    opacity: 0.9;
+    animation: edge-spin 9s linear infinite;
+  }
+  .showcase-labelgun::before {
+    animation-delay: -4.5s;
+  }
+
+  /* Mıknatıslı ana düğmeler (JS --tx/--ty verir) */
+  .button-primary {
+    translate: var(--tx, 0) var(--ty, 0);
+    transition:
+      translate 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+      background-color 0.15s,
+      border-color 0.15s;
+  }
+
+  /* Pusula sahnesi */
+  @keyframes spin {
+    to {
+      rotate: 360deg;
+    }
+  }
+  @keyframes bob {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -8px;
+    }
+  }
+  @keyframes logo-breathe {
+    0%,
+    100% {
+      box-shadow:
+        0 0 0 1px #b8a8ff40,
+        0 20px 60px #b8a8ff30,
+        0 0 100px #b8a8ff20;
+    }
+    50% {
+      box-shadow:
+        0 0 0 1px #b8a8ff66,
+        0 20px 60px #b8a8ff45,
+        0 0 150px #b8a8ff40;
+    }
+  }
+  .orbit-1 {
+    animation: spin 26s linear infinite;
+  }
+  .orbit-2 {
+    animation: spin 60s linear infinite reverse;
+  }
+  .orbit-3 {
+    animation: spin 90s linear infinite;
+  }
+  .orbit-1::before,
+  .orbit-3::before {
+    position: absolute;
+    top: -4px;
+    left: 50%;
+    width: 8px;
+    height: 8px;
+    margin-left: -4px;
+    border-radius: 50%;
+    content: "";
+    background: var(--pusula);
+    box-shadow: 0 0 12px var(--pusula);
+  }
+  .orbit-3::before {
+    top: auto;
+    bottom: -3px;
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    background: #7fe8f2;
+    box-shadow: 0 0 10px #7fe8f2;
+  }
+  .stage-logo {
+    animation: logo-breathe 5s ease-in-out infinite;
+  }
+  .float-tag {
+    animation: bob 6s ease-in-out infinite;
+  }
+  .tag-mobile {
+    animation-delay: -2s;
+  }
+  .tag-api {
+    animation-delay: -4s;
+  }
+  .mini-chart {
+    animation: bob 7s -1s ease-in-out infinite;
+  }
+
+  /* Kayan yıldızlar (kapanış) */
+  @keyframes shoot {
+    0% {
+      opacity: 0;
+      transform: translate(var(--sx), var(--sy)) rotate(24deg) scaleX(0.3);
+      animation-timing-function: cubic-bezier(0.25, 0.6, 0.35, 1);
+    }
+    6% {
+      opacity: 1;
+    }
+    34% {
+      opacity: 0.85;
+    }
+    47% {
+      opacity: 0;
+      transform: translate(calc(var(--sx) + 360px), calc(var(--sy) + 162px))
+        rotate(24deg) scaleX(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(calc(var(--sx) + 360px), calc(var(--sy) + 162px))
+        rotate(24deg) scaleX(1);
+    }
+  }
+  .shoot {
+    transform-origin: 100% 50%;
+    animation: shoot 16s linear infinite;
+  }
+  .shoot:nth-child(1) {
+    --sx: 10vw;
+    --sy: 24px;
+    animation-delay: 0.6s;
+  }
+  .shoot:nth-child(2) {
+    --sx: 48vw;
+    --sy: 6px;
+    animation-delay: 3.2s;
+  }
+  .shoot:nth-child(3) {
+    --sx: 26vw;
+    --sy: 70px;
+    animation-delay: 5.8s;
+  }
+  .shoot:nth-child(4) {
+    --sx: 66vw;
+    --sy: 40px;
+    animation-delay: 8.7s;
+  }
+  .shoot:nth-child(5) {
+    --sx: 2vw;
+    --sy: 110px;
+    animation-delay: 11.3s;
+  }
+  .shoot:nth-child(6) {
+    --sx: 38vw;
+    --sy: 120px;
+    animation-delay: 13.9s;
+  }
+
+  /* ---------- Kaydırmaya bağlı efektler (yalnız destekleyen tarayıcıda) ---------- */
+  @supports (animation-timeline: view()) {
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        translate: 0 48px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+    @keyframes reveal-soft {
+      from {
+        opacity: 0;
+        translate: 0 24px;
+        scale: 0.97;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+    }
+    @keyframes grow-x {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+    @keyframes grow-y {
+      from {
+        transform: scaleY(0);
+      }
+      to {
+        transform: scaleY(1);
+      }
+    }
+
+    /* Okuma çubuğu */
+    .read-progress {
+      animation: grow-x linear both;
+      animation-timeline: scroll(root);
+    }
+
+    /* Bölüm başlıkları ve büyük bloklar */
+    .band .section-heading,
+    .curious-heading,
+    .story-copy,
+    .showcase,
+    .finale-scene {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 260px;
+    }
+    /* Vitrinin içindeki dönen kenar kendi döngüsünü sürdürür: yalnız kutunun kendisi belirir */
+    .showcase {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 320px;
+    }
+
+    /* Izgaralar: sırayla */
+    /* Akış ve zaman çizgisinde düğüm/nokta sabit kalır (çizgiyle hizalı); yalnız metin ve kart belirir */
+    .flow-step h3,
+    .flow-step p,
+    .tl-item .when,
+    .tl-item .tl-card,
+    .interest,
+    .certs li,
+    .skill-cloud li {
+      animation: reveal-soft linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 28px) entry
+        calc(180px + var(--i, 0) * 28px);
+    }
+    .flow-step:nth-child(2) > *,
+    .interest:nth-child(2),
+    .certs li:nth-child(2) {
+      --i: 1;
+    }
+    .flow-step:nth-child(3) > *,
+    .interest:nth-child(3),
+    .certs li:nth-child(3) {
+      --i: 2;
+    }
+    .flow-step:nth-child(4) > *,
+    .interest:nth-child(4),
+    .certs li:nth-child(4) {
+      --i: 3;
+    }
+    .interest:nth-child(5),
+    .certs li:nth-child(5) {
+      --i: 4;
+    }
+
+    /* Hikâyem: portre derinlik hissiyle kayar */
+    @keyframes portrait-drift {
+      from {
+        translate: 0 -5%;
+        scale: 1.14;
+      }
+      to {
+        translate: 0 5%;
+        scale: 1.14;
+      }
+    }
+    @keyframes portrait-in {
+      from {
+        opacity: 0;
+        scale: 0.94;
+      }
+      to {
+        opacity: 1;
+        scale: 1;
+      }
+    }
+    .story-portrait {
+      animation: portrait-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 320px;
+    }
+    .story-portrait img {
+      animation: portrait-drift linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* Çalışma şeklim: çizgi ışıkla dolar, düğümler sırayla yanar */
+    .flow {
+      view-timeline: --flow block;
+    }
+    .flow::before,
+    .timeline::before {
+      background: color-mix(in srgb, var(--color-border) 85%, transparent);
+    }
+    .flow::before,
+    .flow::after,
+    .timeline::before,
+    .timeline::after {
+      z-index: 0;
+    }
+    .flow-node,
+    .tl-item::before {
+      z-index: 2;
+    }
+    .flow::after {
+      position: absolute;
+      z-index: 0;
+      content: "";
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        var(--color-primary),
+        var(--color-button-hover)
+      );
+      box-shadow: 0 0 14px var(--color-primary);
+      animation: grow-x linear both;
+      animation-timeline: --flow;
+      animation-range: cover 12% cover 44%;
+    }
+    @keyframes node-on {
+      from {
+        color: var(--color-muted);
+        box-shadow: 0 0 0 6px var(--color-workbench);
+      }
+      to {
+        color: var(--color-on-primary);
+        background: var(--color-primary);
+        box-shadow:
+          0 0 0 6px var(--color-workbench),
+          0 0 28px color-mix(in srgb, var(--color-primary) 60%, transparent);
+      }
+    }
+    .flow-node {
+      animation: node-on linear both;
+      animation-timeline: --flow;
+    }
+    .flow-step:nth-child(1) .flow-node {
+      animation-range: cover 9% cover 13%;
+    }
+    .flow-step:nth-child(2) .flow-node {
+      animation-range: cover 21% cover 24%;
+    }
+    .flow-step:nth-child(3) .flow-node {
+      animation-range: cover 31% cover 34%;
+    }
+    .flow-step:nth-child(4) .flow-node {
+      animation-range: cover 41% cover 44%;
+    }
+    @media (min-width: 900px) {
+      .flow::after {
+        top: 25px;
+        left: 26px;
+        right: calc((100% - 96px) / 4 - 26px);
+        height: 2px;
+        transform-origin: 0 50%;
+      }
+    }
+    @media (max-width: 899px) {
+      .flow::after {
+        top: 26px;
+        bottom: 26px;
+        left: 25px;
+        width: 2px;
+        transform-origin: 50% 0;
+        background: linear-gradient(
+          180deg,
+          var(--color-primary),
+          var(--color-button-hover)
+        );
+        animation-name: grow-y;
+        animation-range: entry 40% cover 75%;
+      }
+      .flow-step:nth-child(1) .flow-node {
+        animation-range: entry 40% entry 55%;
+      }
+      .flow-step:nth-child(2) .flow-node {
+        animation-range: cover 38% cover 44%;
+      }
+      .flow-step:nth-child(3) .flow-node {
+        animation-range: cover 52% cover 58%;
+      }
+      .flow-step:nth-child(4) .flow-node {
+        animation-range: cover 68% cover 74%;
+      }
+    }
+
+    /* Zaman çizgisi: omurga aşağı doğru dolar, duraklar belirir */
+    .timeline {
+      view-timeline: --journey block;
+    }
+    .timeline::after {
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      left: 7px;
+      width: 2px;
+      content: "";
+      transform-origin: 50% 0;
+      background: linear-gradient(180deg, #6f9dff, var(--color-primary));
+      box-shadow: 0 0 12px var(--color-primary);
+      border-radius: 2px;
+      animation: grow-y linear both;
+      animation-timeline: --journey;
+      animation-range: entry 50% cover 70%;
+    }
+    @media (min-width: 900px) {
+      .timeline::after {
+        left: 216px;
+      }
+    }
+    @keyframes dot-pop {
+      from {
+        scale: 0.3;
+        opacity: 0.3;
+      }
+      to {
+        scale: 1;
+        opacity: 1;
+      }
+    }
+    .tl-item::before {
+      animation: dot-pop linear both;
+      animation-timeline: view();
+      animation-range: entry 30% entry 90%;
+    }
+
+    /* Pusula: net gelişimi çizgisi çizilir */
+    .mini-line {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+    }
+    @keyframes draw {
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+    @keyframes fade-in {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+    .stage-pusula {
+      view-timeline: --pusula block;
+    }
+    .mini-line {
+      animation: draw linear both;
+      animation-timeline: --pusula;
+      animation-range: entry 60% cover 50%;
+    }
+    .mini-area {
+      animation: fade-in linear both;
+      animation-timeline: --pusula;
+      animation-range: cover 35% cover 55%;
+    }
+
+    /* LabelGun: tarama geçer, kutular sırayla çizilir, etiketler belirir */
+    .stage-labelgun {
+      view-timeline: --annot block;
+    }
+    .bbox rect,
+    .bbox path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      fill-opacity: 0;
+    }
+    @keyframes draw-box {
+      0% {
+        stroke-dashoffset: 1;
+        fill-opacity: 0;
+      }
+      80% {
+        stroke-dashoffset: 0;
+        fill-opacity: 0;
+      }
+      100% {
+        stroke-dashoffset: 0;
+        fill-opacity: 1;
+      }
+    }
+    @keyframes scan {
+      0% {
+        opacity: 0;
+        translate: -100% 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        translate: 380% 0;
+      }
+    }
+    .annot-scan {
+      animation: scan linear both;
+      animation-timeline: --annot;
+      animation-range: entry 50% cover 45%;
+    }
+    .bbox-car rect {
+      animation: draw-box linear both;
+      animation-timeline: --annot;
+      animation-range: cover 25% cover 38%;
+    }
+    .bbox-person rect {
+      animation: draw-box linear both;
+      animation-timeline: --annot;
+      animation-range: cover 32% cover 44%;
+    }
+    .bbox-tree path {
+      animation: draw-box linear both;
+      animation-timeline: --annot;
+      animation-range: cover 38% cover 50%;
+    }
+    .bbox text {
+      animation: fade-in linear both;
+      animation-timeline: --annot;
+    }
+    .bbox-car text {
+      animation-range: cover 36% cover 40%;
+    }
+    .bbox-person text {
+      animation-range: cover 42% cover 46%;
+    }
+    .bbox-tree text {
+      animation-range: cover 48% cover 52%;
+    }
+    .annot-foot span:first-child {
+      animation: fade-in linear both;
+      animation-timeline: --annot;
+      animation-range: cover 48% cover 54%;
+    }
+
+    /* Kapanış: ufuk ışığı yükselir, gökyüzü şafağa döner */
+    @keyframes dawn {
+      from {
+        opacity: 0.15;
+        translate: 0 45%;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+    .finale-scene::before {
+      animation: dawn linear both;
+      animation-timeline: view();
+      animation-range: entry 10% entry 100%;
+    }
+    .finale-sky::after {
+      animation: grow-x linear both;
+      animation-timeline: view();
+      animation-range: entry 55% entry 100%;
+    }
+  }
+}
+
+/* Dar ekranda kayan yıldızlar kısa yoldan geçsin */
+@media (max-width: 639px) {
+  .shoot {
+    width: 80px;
+  }
+}
+
+/* E-posta kopyalanınca saçılan yıldızlar (yalnız hareket açıkken JS oluşturur) */
+.burst-star {
+  position: fixed;
+  z-index: 40;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: #ffffff;
+  box-shadow:
+    0 0 8px #7fe8f2,
+    0 0 2px #2bd6e7;
+}
+
+/* Tema geçişi: varsayılan çapraz solma yerine JS'in çizdiği daire */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
