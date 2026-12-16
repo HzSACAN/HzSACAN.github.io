@@ -188,8 +188,6 @@
   var filter = document.querySelector('.skill-filter');
   if (filter) {
     var skills = document.querySelectorAll('.skill-cloud li');
-    // Etiketler kaydırınca küçük adımlarla, sırayla belirsin.
-    skills.forEach(function (li, i) { li.style.setProperty('--i', (i % 9) * 0.6); });
     filter.hidden = false;
     filter.addEventListener('click', function (event) {
       var button = event.target.closest('button[data-filter]');
@@ -258,7 +256,8 @@
     if (!running) { running = true; requestAnimationFrame(tick); }
   }, { passive: true });
 
-  document.addEventListener('pointerleave', function () { last = null; });
+  // Fare pencereden çıkınca iz kopsun; geri girince eski noktadan çizgi çekilmesin.
+  root.addEventListener('pointerleave', function () { last = null; });
 
   function tick() {
     ctx.clearRect(0, 0, width, height);

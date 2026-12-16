@@ -64,7 +64,7 @@ ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: none; }
 a:focus-visible, .button:focus-visible { outline: 2px solid var(--color-primary); outline-offset: 3px; border-radius: 10px; }
 img { display: block; max-width: 100%; }
-section[id] { scroll-margin-top: 96px; }
+section[id], article[id] { scroll-margin-top: 96px; }
 
 .container { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: clamp(20px, 4vw, 64px); }
 
@@ -276,11 +276,11 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
 :root[data-theme="light"] .nebula-a { background: radial-gradient(closest-side, #2f6fd02e, #2f6fd00d 55%, transparent); }
 :root[data-theme="light"] .nebula-b { background: radial-gradient(closest-side, #0b6c8c24, transparent); }
 :root[data-theme="light"] .nebula-c { background: radial-gradient(closest-side, #6b55d91f, transparent); }
-.hero-grid { display: grid; gap: 40px; align-items: center; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
 .hero-copy { display: grid; gap: 24px; justify-items: start; }
 
 .id-card {
-  position: relative; overflow: clip;
+  position: relative; min-width: 0; overflow: clip;
   border: 1px solid var(--color-rim); border-radius: var(--radius-1);
   background: var(--color-surface); background-image: var(--lift);
   box-shadow: 0 30px 80px #0000004d, var(--rim-inset);
@@ -313,9 +313,11 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
 .dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--color-live); box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-live) 18%, transparent); }
 
 /* ---------- 2 · Proje vitrinleri (1. ağırlık) ---------- */
-.showcases { display: grid; gap: 28px; }
+/* overflow: clip kaydırma kabı oluşturmaz (kaydırmaya bağlı animasyonlar için gerekli), ama hidden'ın aksine
+   öğeyi içeriğinden daralabilir yapmaz; ızgara öğelerinde min-width: 0 bu yüzden şart. */
+.showcases { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
 .showcase {
-  position: relative; display: grid; overflow: clip;
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; overflow: clip;
   border: 1px solid color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
   border-radius: var(--radius-1);
   background: var(--color-surface); background-image: var(--lift);
@@ -371,7 +373,7 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
 .project-links a:hover { color: var(--color-button-hover); text-decoration: underline; text-underline-offset: .25em; }
 
 /* Görsel sahneler */
-.stage { position: relative; display: grid; place-items: center; min-height: 340px; margin: 0; overflow: clip; }
+.stage { position: relative; display: grid; place-items: center; min-width: 0; min-height: 340px; margin: 0; overflow: clip; }
 .stage-pusula {
   background:
     radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--pusula) 22%, transparent), transparent 55%),
@@ -414,16 +416,16 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
     linear-gradient(160deg, var(--color-navy), #040a17);
 }
 :root[data-theme="light"] .stage-labelgun { background: radial-gradient(circle at 80% 10%, #2bd6e733, transparent 50%), linear-gradient(160deg, #0c308f, #07163a); }
-.annot-window { width: min(100%, 520px); overflow: clip; border: 1px solid #b4d7ff33; border-radius: 18px; background: #0b1631; box-shadow: 0 24px 60px #00000066; color: #a4b7da; }
+.annot-window { width: min(100%, 520px); min-width: 0; overflow: clip; border: 1px solid #b4d7ff33; border-radius: 18px; background: #0b1631; box-shadow: 0 24px 60px #00000066; color: #a4b7da; }
 .annot-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid #2a4683; font-size: .75rem; }
 .annot-bar span { width: 8px; height: 8px; border-radius: 50%; background: #2a4683; }
 .annot-bar em { margin-left: 8px; font-style: normal; }
-.annot-body { display: grid; grid-template-columns: 44px 1fr; }
+.annot-body { display: grid; grid-template-columns: 44px minmax(0, 1fr); }
 .annot-tools { display: grid; align-content: start; gap: 6px; padding: 10px 6px; border-right: 1px solid #2a4683; }
 .annot-tools li { display: grid; place-items: center; height: 32px; border-radius: 8px; }
 .annot-tools li.is-active { background: #2bd6e726; color: #2bd6e7; }
 .annot-tools svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
-.annot-canvas { position: relative; overflow: clip; aspect-ratio: 16 / 10; }
+.annot-canvas { position: relative; min-width: 0; overflow: clip; aspect-ratio: 16 / 10; }
 .annot-scene { display: block; width: 100%; height: 100%; }
 .bbox rect, .bbox path { fill: #2bd6e714; stroke: #2bd6e7; stroke-width: 1.2; }
 .bbox-person rect { fill: #5ee6a814; stroke: #5ee6a8; }
@@ -445,9 +447,9 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
 }
 
 /* ---------- 3 · Hikâyem ---------- */
-.story { display: grid; gap: 40px; align-items: center; }
+.story { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center; }
 .story-portrait {
-  position: relative; overflow: clip; margin: 0; max-width: 480px;
+  position: relative; min-width: 0; overflow: clip; margin: 0; max-width: 480px;
   border: 1px solid var(--color-rim); border-radius: var(--radius-1);
   box-shadow: 0 30px 80px #00000055, var(--rim-inset);
 }
@@ -496,7 +498,7 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
 }
 
 /* ---------- 5 · Deneyim ve eğitim: tek zaman çizgisi ---------- */
-.journey { display: grid; gap: 32px; }
+.journey { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
 .journey-heading { margin-bottom: 0; align-content: start; }
 .legend { display: flex; gap: 16px; margin-top: 6px; color: var(--color-muted); font-size: .8125rem; }
 .legend li { display: inline-flex; align-items: center; gap: 8px; }
@@ -569,7 +571,9 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
       animation: reveal-fade-start linear both, hide-fade-end linear both;
       animation-timeline: scroll(self inline);
       animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+      scrollbar-width: none;
     }
+    .skill-filter::-webkit-scrollbar { display: none; }
   }
 }
 @keyframes reveal-fade-start { to { --fade-start: var(--fade-size); } }
@@ -619,7 +623,7 @@ h2 { font-size: clamp(1.375rem, 1rem + 1vw, 2rem); letter-spacing: -.025em; line
 /* ---------- Kapanış sahnesi ---------- */
 .finale { padding-block: 24px 72px; background: color-mix(in srgb, var(--color-inset) 18%, var(--color-workbench)); }
 .finale-scene {
-  position: relative; overflow: clip; display: grid; min-height: 460px; align-items: end;
+  position: relative; min-width: 0; overflow: clip; display: grid; min-height: 460px; align-items: end;
   border: 1px solid var(--color-rim); border-radius: var(--radius-1);
   /* Gece -> ufuk: keskin geçiş yok; ışık sahnenin altından, yumuşak bir yay olarak yükselir */
   background: linear-gradient(180deg, #030817 0%, #050f3d 38%, #08217a 72%, #0b3592 100%);

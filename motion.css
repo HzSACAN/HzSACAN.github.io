@@ -603,17 +603,25 @@
     /* Bölüm başlıkları ve büyük bloklar */
     .band .section-heading,
     .curious-heading,
+    .skill-cloud,
     .story-copy,
-    .showcase,
     .finale-scene {
       animation: reveal linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 260px;
     }
-    /* Vitrinin içindeki dönen kenar kendi döngüsünü sürdürür: yalnız kutunun kendisi belirir */
+    /* Vitrin kutusu yerinde durur, yalnız belirir; içeriği kutunun içinden yukarı kayar.
+       Kutunun kendisi kaysaydı #pusula/#labelgun bağlantıları kaymış konuma iner, kart başlığın altında kalırdı. */
     .showcase {
-      animation: reveal linear both;
+      view-timeline: --card block;
+      animation: fade-in linear both;
       animation-timeline: view();
+      animation-range: entry 0% entry 320px;
+    }
+    .showcase > .showcase-body,
+    .showcase > .stage {
+      animation: reveal linear both;
+      animation-timeline: --card;
       animation-range: entry 0% entry 320px;
     }
 
@@ -624,8 +632,7 @@
     .tl-item .when,
     .tl-item .tl-card,
     .interest,
-    .certs li,
-    .skill-cloud li {
+    .certs li {
       animation: reveal-soft linear both;
       animation-timeline: view();
       animation-range: entry calc(var(--i, 0) * 28px) entry
